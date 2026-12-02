@@ -1,6 +1,6 @@
 # AZRAR annual licensing
 
-Single annual payment in USD. Every plan includes all application modules and optional SQL Server synchronization. Licensed application device counts still apply. Server/network setup is required for synchronization.
+Annual license prices are displayed in USD. Payments are made in Jordanian dinars (JOD) by CliQ or bank transfer, using the fixed order rate USD 1 = JOD 0.709 displayed on the purchase page. Activation follows manual confirmation of received funds; submitting a transfer receipt does not confirm payment. Every plan includes all application modules and optional SQL Server synchronization. Licensed application device counts still apply. Server/network setup is required for synchronization.
 
 ## Solo
 - Current launch price: $49/year (list $99)
@@ -28,6 +28,9 @@ Single annual payment in USD. Every plan includes all application modules and op
 
 ## Enterprise
 Unlimited licensed devices, setup, training and dedicated support by custom quote. SQL Server sync included.
+
+## Compatibility and connectivity
+Windows 10/11, 64-bit. Arabic and English interfaces. Local daily work does not require a permanent connection; activation, periodic license verification, updates and optional network features require internet access. AZRAR does not currently integrate with government e-invoicing or Saudi Ejar.
 
 ## Trial and renewal
 30-day full-feature trial; no payment card required. Listed launch prices run through 2026-12-31. Renewal is required after license expiry; confirm the renewal price when ordering. Do not assume automatic continuation of the launch price.
