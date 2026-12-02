@@ -1,4 +1,4 @@
-const CACHE_NAME = 'azrar-cache-v1.30-version-3.21.0';
+const CACHE_NAME = 'azrar-cache-v1.31-no-forced-reload';
 const ASSETS = [
   "./",
   "./site.js",
@@ -30,14 +30,12 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys => {
-      // An older cache means this is an UPDATE (not a first visit).
-      const isUpdate = keys.some(key => key !== CACHE_NAME);
-      return Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))
-        .then(() => self.clients.claim())
-        .then(() => (isUpdate ? self.clients.matchAll({ type: 'window' }) : []))
-        // The page that triggered the update was served by the old worker; reload it once
-        // so a returning visitor sees the new deploy now instead of on the visit after.
-        .then(clients => clients.forEach(client => client.navigate(client.url)));
+      // Only remove this application's older caches. Other workers share this origin.
+      return Promise.all(keys.filter(key => key.startsWith('azrar-cache-') && key !== CACHE_NAME)
+        .map(key => caches.delete(key)))
+        // Network-first pages and code receive updates on navigation. Never reload an
+        // open form or create another page view just because the worker was updated.
+        .then(() => self.clients.claim());
     })
   );
 });
