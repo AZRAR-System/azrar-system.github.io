@@ -1,0 +1,11 @@
+/* Keep the desktop design; avoid expensive compositing on small screens. */
+@media(max-width:700px){
+  body.site-modern::after{display:none}
+  body.site-modern::before{position:absolute;height:100vh;animation:none!important}
+  .global-header{background:#070518!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+  .secondary-button{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .brand-signature img,.site-brand img,.brand-hero .hero-screenshot,.price-card.featured,.final-cta{box-shadow:none}
+  .price-card .pricing-plan-art{filter:none}
+  .brand-signature b,.brand-signature small,.brand-hero .hero-screenshot::before{font-family:Arial,sans-serif}
+  .feature-card,.price-card,.download-card,.resource-card,.lesson-card{transition:border-color .2s}
+}
