@@ -35,7 +35,11 @@ for (const file of pages) {
   assert.equal(players.length, 1, file + ': expected one video player');
   const [player] = players[0];
   const wrapper = '<div class="page-wrap" style="padding-top:16px">' + player + '</div>';
-  const body = main.startsWith(wrapper) ? main : wrapper + main.replace(player, '');
+  // The player leads the page. Only the watch title block (eyebrow and h1) may sit above it.
+  const header = (main.match(/^<header class="watch-header page-wrap">(?:<p class="eyebrow">[^<]*<\/p>)?<h1>[^<]*<\/h1><\/header>/) || [''])[0];
+  const rest = main.slice(header.length);
+  const staged = /^<section class="watch-stage page-wrap"[^>]*>(?=<video|<iframe)/.test(rest);
+  const body = rest.startsWith(wrapper) || staged ? main : header + wrapper + main.slice(header.length).replace(player, '');
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
   assert.ok(pageSitemap.includes('<loc>' + canonical + '</loc>'), file + ': missing from page sitemap');
 

@@ -8,14 +8,12 @@
   "installerBytes": 360666696,
   "store": "https://apps.microsoft.com/detail/9NJFB5W8ZCSB",
   "releasePage": "https://github.com/AZRAR-System/azrar-releases/releases/latest",
-  "offerEnds": "2026-12-31",
   "plans": [
     {
       "id": "solo",
       "name": "Solo",
       "devices": 1,
       "price": 49,
-      "listPrice": 99,
       "setup": false,
       "training": false,
       "support": "standard"
@@ -25,7 +23,6 @@
       "name": "Office",
       "devices": 2,
       "price": 79,
-      "listPrice": 169,
       "setup": true,
       "training": false,
       "support": "priority"
@@ -35,7 +32,6 @@
       "name": "Pro",
       "devices": 3,
       "price": 119,
-      "listPrice": 239,
       "setup": true,
       "training": true,
       "support": "top-priority"
